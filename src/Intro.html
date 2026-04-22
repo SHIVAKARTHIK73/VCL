@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Chemical Lab</title>
+  <style>
+    :root {
+      --bg: url("lab-background.jpg"); /* put your lab background image here */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Trebuchet MS", sans-serif;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Main lab background */
+    .lab-bg {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.45)), var(--bg) center/cover no-repeat;
+    }
+
+    /* Intro overlay */
+    .intro {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(7, 12, 18, 0.65);
+      backdrop-filter: blur(2px);
+      z-index: 10;
+    }
+
+    .title {
+      color: #f2f7ff;
+      font-size: clamp(2rem, 6vw, 5rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 10px rgba(255,255,255,.65),
+        0 0 25px rgba(185, 215, 255, .45),
+        0 0 45px rgba(150, 190, 255, .35);
+      opacity: 0;
+      filter: blur(18px);
+      transform: scale(1.08);
+      animation: smokeIn 1.2s ease-out forwards;
+    }
+
+    @keyframes smokeIn {
+      0%   { opacity: 0; filter: blur(18px); transform: scale(1.08) translateY(10px); }
+      55%  { opacity: 1; filter: blur(2px);  transform: scale(1.01) translateY(0); }
+      100% { opacity: 1; filter: blur(0);    transform: scale(1); }
+    }
+
+    .intro.hide .title {
+      animation: smokeOut 1s ease-in forwards;
+    }
+
+    .intro.hide {
+      animation: overlayGone 1s ease forwards;
+    }
+
+    @keyframes smokeOut {
+      0%   { opacity: 1; filter: blur(0); transform: scale(1); }
+      100% { opacity: 0; filter: blur(22px); transform: scale(1.12) translateY(-12px); }
+    }
+
+    @keyframes overlayGone {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* Demo content after intro */
+    .content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      height: 100vh;
+      display: grid;
+      place-items: end center;
+      padding: 2rem;
+      font-size: 1.1rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="lab-bg"></div>
+
+  <section class="intro" id="intro">
+    <h1 class="title">Virtual Chemical Lab</h1>
+  </section>
+
+  <main class="content">
+    <p>Welcome to Virtual Chemical Lab</p>
+  </main>
+
+  <script>
+    const intro = document.getElementById("intro");
+
+    // Start fade-out exactly after 4 seconds
+    setTimeout(() => {
+      intro.classList.add("hide");
+    }, 4000);
+
+    // Optional: remove from layout after animation
+    setTimeout(() => {
+      intro.style.display = "none";
+    }, 5000);
+  </script>
+</body>
+</html>
